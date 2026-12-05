@@ -1,0 +1,30 @@
+/* Carta FAVE. Misure pensate su una carta larga 300: --u vale 1/300 della larghezza reale. */
+.fc{container-type:inline-size;width:100%;aspect-ratio:2/3;display:block}
+.fc-in{--u:calc(100cqw / 300);box-sizing:border-box;width:100%;height:100%;border-radius:calc(16*var(--u));background:var(--c);padding:calc(7*var(--u));display:flex;flex-direction:column;gap:calc(6*var(--u));box-shadow:0 calc(8*var(--u)) calc(22*var(--u)) rgba(0,0,0,.35);color:#2b2616;font-family:var(--font-body);overflow:hidden}
+.fc-top{display:flex;align-items:center;gap:calc(8*var(--u));height:calc(34*var(--u));flex:none;padding:0 calc(4*var(--u)) 0 calc(2*var(--u))}
+.fc-top h3{flex:1;min-width:0;margin:0;font:700 calc(18*var(--u))/1.05 var(--font-display);color:#fffaf0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fc-chip{font:700 calc(10*var(--u)) var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:#fffaf0;background:rgba(0,0,0,.28);border-radius:calc(6*var(--u));padding:calc(4*var(--u)) calc(6*var(--u))}
+.fc-gem{flex:none;width:calc(24*var(--u));height:calc(24*var(--u));border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 calc(12*var(--u)) var(--font-display);color:#fff;box-shadow:0 0 0 calc(2*var(--u)) rgba(255,250,240,.85)}
+.fc-gem-C{background:#5d5745}.fc-gem-R{background:#2f63a8}.fc-gem-L{background:#b8740c}
+.fc-gem-none{background:transparent;box-shadow:none}
+.fc-art{flex:none;width:100%;height:calc(168*var(--u));object-fit:cover;border-radius:calc(10*var(--u));display:block;background:rgba(0,0,0,.25)}
+.fc-line{flex:none;display:flex;justify-content:space-between;align-items:center;padding:0 calc(6*var(--u));font:600 calc(11*var(--u)) var(--font-body);letter-spacing:.06em;text-transform:uppercase;color:#fffaf0}
+.fc-pips{display:flex;gap:calc(4*var(--u))}
+.fc-pip{width:calc(10*var(--u));height:calc(7*var(--u));border-radius:50%;border:calc(1.5*var(--u)) solid #fffaf0;box-sizing:border-box}
+.fc-pip.on{background:#fffaf0}
+.fc-body{flex:1;min-height:0;background:#f8f2e2;border-radius:calc(10*var(--u));padding:calc(9*var(--u)) calc(11*var(--u));display:flex;flex-direction:column;gap:calc(7*var(--u));overflow:hidden;--t:12}
+.fc-body.dense{--t:10.8;gap:calc(5*var(--u))}
+.fc-body.denser{--t:10;gap:calc(4*var(--u))}
+.fc-ab p{margin:calc(2*var(--u)) 0 0;font-size:calc(var(--t)*var(--u));line-height:1.3}
+.fc-abh{display:flex;align-items:center;gap:calc(6*var(--u))}
+.fc-abn{font:700 calc((var(--t) + 1)*var(--u)) var(--font-display)}
+.fc-cost{margin-left:auto;display:flex;gap:calc(2*var(--u))}
+.fc .bean{width:calc(17*var(--u));height:calc(17*var(--u));display:block}
+.fc-tag{display:inline-flex;align-items:center;gap:calc(3*var(--u));font:700 calc(10*var(--u)) var(--font-body);letter-spacing:.06em;text-transform:uppercase;color:#5a5340;background:#ebe2c8;border-radius:calc(5*var(--u));padding:calc(2*var(--u)) calc(6*var(--u))}
+.fc-foot{flex:none;display:flex;align-items:center;justify-content:space-between;height:calc(34*var(--u));padding:0 calc(2*var(--u))}
+.fc-stat{display:flex;align-items:center;gap:calc(5*var(--u));min-width:calc(56*var(--u));height:calc(30*var(--u));box-sizing:border-box;padding:0 calc(9*var(--u));border-radius:calc(9*var(--u));background:#f8f2e2;color:#2b2616}
+.fc-stat b{font:700 calc(17*var(--u)) var(--font-display)}
+.fc-stat.ghost{background:transparent}
+.fc .ic{width:calc(17*var(--u));height:calc(17*var(--u));fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fc .ic.sm{width:calc(11*var(--u));height:calc(11*var(--u))}
+.fc-code{font:600 calc(10*var(--u)) var(--font-body);letter-spacing:.08em;color:rgba(255,250,240,.85)}
