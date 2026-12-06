@@ -1,7 +1,7 @@
 // Regolamento digitale. Riferimento: documento "FAVE – Regole 1.0 e Setup".
 // Ogni sezione: id, titolo e contenuto HTML (testo scritto da noi, nessun input esterno).
 
-export const RULES_VERSION = "1.0";
+export const RULES_VERSION = "1.1";
 
 export const RULES = [
   {
@@ -32,7 +32,7 @@ export const RULES = [
 <li>Da 2 a 6 giocatori, nessun Master: il Boss lo gestisce il gioco.</li>
 <li>Ogni giocatore sceglie un Campione allo stadio Baby Fava e parte con 5 Fave, nessun Equipaggiamento e 1 carta supporto pescata dal mazzo Shop.</li>
 <li>L'ordine di turno viene sorteggiato.</li>
-<li>Favus entra in gioco come Boss della Fase 1, con 50 PS e attacco 5.</li>
+<li>Favus entra in gioco come Boss della Fase 1, con attacco 5 e PS in base al numero di giocatori (50 con 4 giocatori: vedi Progressione e premi).</li>
 </ul>`,
   },
   {
@@ -89,7 +89,7 @@ export const RULES = [
 <h4>Benedizioni e Maledizioni</h4>
 <ul>
 <li>Due mazzi, uno per tipo, con Minori e Maggiori mescolate insieme.</li>
-<li>Si applicano subito e occupano uno dei 5 slot dell'Area Magica. Con l'Area piena, la nuova carta non si applica.</li>
+<li>Si applicano subito e occupano uno dei 5 slot dell'Area Magica. Con l'Area piena, la nuova carta non si applica: così i malus sulla stessa persona hanno un limite e conviene piazzare Benedizioni e Magie con attenzione.</li>
 <li>Si rimuovono solo con effetti specifici: non pagando Fave, non volontariamente. Una carta rimossa torna in fondo al suo mazzo.</li>
 </ul>
 <h4>Scambi e Reazioni</h4>
@@ -147,8 +147,44 @@ export const RULES = [
 </ul>
 <h4>Vittoria</h4>
 <ul>
-<li>Vince il Guardiano che arriva a 5 Superfave. La Superfava della vittoria arriva a Fine Giro, prima dell'inizio del suo turno.</li>
+<li>Vince il Guardiano che arriva a 5 Superfave (4 con 2-3 giocatori). La Superfava della vittoria arriva a Fine Giro, prima dell'inizio del suo turno.</li>
 <li>Il vincitore ottiene uno Spirito Favoloso.</li>
 </ul>`,
+  },
+  {
+    id: "progressione",
+    title: "Progressione e premi",
+    html: `
+<h4>Collezione</h4>
+<ul>
+<li>Al primo accesso scegli il tuo Campione di partenza e ricevi la sua linea completa.</li>
+<li>Puoi usare in partita solo i Campioni di cui possiedi la linea completa (Baby, Fava, Guardiana).</li>
+<li>Le altre linee si sbloccano con le buste: 3 Campioni a busta, 20% di probabilità di Rara per carta.</li>
+<li>Ogni doppione diventa Frammenti (1 per una Comune, 2 per una Rara). Con 3 Frammenti costruisci una Comune che ti manca, con 6 una Rara.</li>
+</ul>
+<h4>Spiriti Favolosi</h4>
+<ul>
+<li>1 a ogni giocatore per ogni partita portata a termine, +1 al vincitore.</li>
+<li>+1 per ciascuna impresa, una sola volta: prima evoluzione, primo colpo finale su Favus, prima volta Guardiano.</li>
+</ul>
+<h4>Premi in partita</h4>
+<div class="tbl"><table>
+<tr><th>Azione</th><th>Fave</th></tr>
+<tr><td>Ogni 10 danni inflitti a Favus</td><td>1</td></tr>
+<tr><td>Colpo finale su Favus</td><td>2</td></tr>
+<tr><td>Ogni 15 danni inflitti ad altri giocatori</td><td>1</td></tr>
+<tr><td>Colpo finale su un altro giocatore</td><td>1</td></tr>
+</table></div>
+<p>I danni si sommano per tutta la partita e il resto non si perde. Contano anche i danni da veleno e quelli intercettati da Gemma, attribuiti a chi li ha inflitti. Il Guardiano non riceve Fave.</p>
+<h4>Adattamento al numero di giocatori</h4>
+<div class="tbl"><table>
+<tr><th>Giocatori</th><th>PS di Favus</th><th>Superfave per vincere</th><th>Carte nello Shop</th></tr>
+<tr><td>2</td><td>30</td><td>4</td><td>3</td></tr>
+<tr><td>3</td><td>40</td><td>4</td><td>3</td></tr>
+<tr><td>4</td><td>50</td><td>5</td><td>4</td></tr>
+<tr><td>5</td><td>60</td><td>5</td><td>5</td></tr>
+<tr><td>6</td><td>70</td><td>5</td><td>6</td></tr>
+</table></div>
+<p class="mu">Premi in partita, Spiriti automatici e adattamento entrano in funzione con il tavolo di gioco (0.5.0). Fino ad allora gli Spiriti li assegna l'amministratore.</p>`,
   },
 ];

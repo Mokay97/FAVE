@@ -3,7 +3,7 @@
 // Strategia: prima la rete (si vede sempre l'ultima versione); senza rete si usa la copia salvata.
 // Gestisce SOLO i file del sito: Firebase, Google e i caratteri passano sempre dalla rete.
 // A ogni rilascio cambia V: la cache vecchia viene cancellata.
-const V = "fave-v4.0";
+const V = "fave-v4.1";
 const CORE = [
   "./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png",
   "css/app.css", "css/card.css",
@@ -11,7 +11,7 @@ const CORE = [
   "js/data/cards.js", "js/data/rules.js", "js/data/patch.js",
   "js/ui/card.js", "js/ui/icons.js", "js/ui/dom.js",
   "js/views/album.js", "js/views/detail.js", "js/views/pages.js", "js/views/gate.js",
-  "js/views/lobby.js", "js/views/social.js", "js/views/more.js", "js/views/migrate.js",
+  "js/views/lobby.js", "js/views/social.js", "js/views/more.js", "js/views/migrate.js", "js/progress.js",
 ];
 
 self.addEventListener("install", (e) => {

@@ -54,7 +54,7 @@ export function renderAdmin(root) {
     const all = Object.entries(data.users || {});
     const pend = all.filter(([, u]) => u.status !== "ok");
     root.querySelector("#pending").innerHTML = pend.length ? pend.map(([id, u]) => `
-      <div class="item"><span class="item-main"><b>${esc(u.name)}</b><span class="mu">${new Date(u.createdAt).toLocaleDateString("it-IT")}</span></span>
+      <div class="item"><span class="item-main"><b>${esc(u.name)}</b><span class="mu">${u.createdAt ? "Richiesta del " + new Date(u.createdAt).toLocaleDateString("it-IT") : "Data di richiesta sconosciuta"}</span></span>
       <button class="btn small" data-ok="${id}">Approva</button><button class="btn small ghost" data-no="${id}">Rifiuta</button></div>`).join("")
       : `<p class="empty">Nessuna richiesta.</p>`;
     root.querySelector("#users").innerHTML = all.filter(([, u]) => u.status === "ok")

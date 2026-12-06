@@ -201,3 +201,23 @@ a.item:hover{border-color:var(--ac)}
 .minihead{margin:4px 0 2px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--ac)}
 .desc{margin:0 0 14px;white-space:pre-line}
 .backs-edit{margin:6px 0 14px}
+
+/* ── 0.4.1: Campione di partenza, Frammenti, collezione per linee ── */
+.gate-card.wide{width:min(760px,100%)}
+.starters{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));margin:6px 0 14px;text-align:left}
+.starter{display:flex;flex-direction:column;gap:4px;padding:10px;border-radius:16px;border:2px solid var(--bd);background:var(--bg);cursor:pointer;color:var(--fg)}
+.starter[aria-pressed="true"]{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 14%,var(--bg))}
+.starter:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.starter-imgs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:4px}
+.starter-imgs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
+.starter .mu{display:flex;align-items:center;gap:3px;flex-wrap:wrap}
+.starter .ic{width:13px;height:13px}
+.stat-pair{display:flex;gap:28px}
+.stat-pair>div{display:flex;flex-direction:column}
+.big-num.frag{color:#b8740c}
+.spirits .full{flex-basis:100%}
+.line-block{margin:18px 0 6px}
+.line-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px;font:700 17px var(--font-display)}
+.line-block.done .line-head span:first-child{color:var(--ac)}
+.coll-cell{display:flex;flex-direction:column;gap:8px}
+.craft{width:100%}

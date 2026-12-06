@@ -2,7 +2,7 @@
 
 Il gioco di carte FAVE in versione web: album, regole e (presto) partite online.
 
-**Versioni attuali:** App 0.4.0 (anteprima) · Regole 1.0 · Set Base 1.0 · ambiente fave-test
+**Versioni attuali:** App 0.4.1 · Regole 1.1 · Set Base 1.1 · ambiente fave-test
 
 ## Pubblicare su GitHub Pages
 
@@ -12,6 +12,13 @@ Il gioco di carte FAVE in versione web: album, regole e (presto) partite online.
 
 L'app usa moduli JavaScript: aprendo `index.html` con doppio clic dal computer la pagina resta vuota.
 Per provarla in locale serve un piccolo server, per esempio `npx serve .` dalla cartella.
+
+## Aggiornare alla 0.4.1
+
+1. **Prima le regole:** Realtime Database › Regole, incolla il nuovo `database.rules.json` e premi Pubblica (aggiunge Campione di partenza e Frammenti).
+2. **Poi i file:** carica il contenuto dello zip nella radice del repository, sostituendo quelli esistenti.
+
+Se carichi i file prima delle regole, la scelta del Campione di partenza risponde "Operazione non permessa" finché le regole non sono pubblicate.
 
 ## Aggiornare il sito già pubblicato (dalla 0.3.0)
 
@@ -24,7 +31,7 @@ Perché funzioni:
 
 Le collezioni salvate sui telefoni dalla vecchia app restano lì: in Collezione il gioco propone di importarle.
 
-**A ogni nuovo rilascio** cambia il nome della cache in `sw.js` (`const V = "fave-v4.0"` → per esempio `"fave-v5.0"`)
+**A ogni nuovo rilascio** cambia il nome della cache in `sw.js` (`const V = "fave-v4.1"` → per esempio `"fave-v5.0"`)
 e, se aggiungi file JavaScript o CSS, aggiungili all'elenco `CORE` nello stesso file.
 
 ## Primo avvio con Firebase (una volta sola)
@@ -46,6 +53,7 @@ database.rules.json     regole di sicurezza da incollare nella console Firebase
 js/config.js            configurazione Firebase (fave-test)
 js/firebase.js          unico punto di contatto con Firebase
 js/session.js           utente collegato e permessi
+js/progress.js          linee, sblocchi e Frammenti
 manifest.webmanifest    permette "Aggiungi a schermata Home" (non cambiare id, start_url, scope)
 sw.js                   service worker: aggiornamenti automatici e uso senza rete
 icon-192.png, icon-512.png   icone dell'app installata

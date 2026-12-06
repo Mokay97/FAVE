@@ -5,7 +5,7 @@
 // Costi delle abilità: "F" = 1 Fava, "S" = 1 Superfava, "" = gratuita.
 // Campi immagine facoltativi: focus = punto del ritaglio (object-position), fit:"contain" + bg = immagine intera su fondo.
 
-export const SET = { code: "SB", name: "Set Base", version: "1.0" };
+export const SET = { code: "SB", name: "Set Base", version: "1.1" };
 
 export const STAGES = ["Baby Fava", "Fava", "Fava Guardiana"];
 
@@ -102,7 +102,7 @@ export const CARDS = [
   // ── Equipaggiamenti ────────────────────────────────────
   shop("SB-014", "equip", "Corona Reale", "C", 2, "Una volta per turno puoi guardare la prima carta del mazzo Shop e decidere se comprarla."),
   shop("SB-015", "equip", "Scettro regale", "C", 2, "Ogni volta che usi una Magia, recuperi 1 PS."),
-  shop("SB-016", "equip", "Radicchio", "C", 2, "Aumenta di 2 il danno base. Mangialo per ottenere 1 Benedizione minore."),
+  shop("SB-016", "equip", "Radicchio", "C", 2, "Aumenta di 2 il danno base. Mangialo per ottenere 1 Benedizione."),
   shop("SB-017", "equip", "Pirulino", "C", 2, "Alla fine del turno tira 1d6. Con 5-6 ottieni una Fava."),
   shop("SB-018", "equip", "Smitarra", "C", 3, "Attacchi due volte per turno con l'attacco base, ma infliggi metà danno."),
   shop("SB-019", "equip", "Dentini da vampiro", "R", 4, "Ogni volta che infliggi danno guadagni 1 Fava."),

@@ -6,12 +6,19 @@ import { CARDS, byId } from "../data/cards.js";
 import { esc } from "../ui/card.js";
 import { attempt, toast } from "../ui/dom.js";
 import { ICON } from "../ui/icons.js";
+import { unlockedLines } from "../progress.js";
 
 const BABIES = CARDS.filter((c) => c.kind === "campione" && c.stage === 0 && !c.boss);
+// Solo i Campioni di cui il giocatore possiede la linea completa (Regole 1.1 › Progressione e premi).
+const myBabies = () => {
+  const ok = unlockedLines(session.col);
+  const list = BABIES.filter((c) => ok.includes(c.line));
+  return list.length ? list : BABIES.filter((c) => c.line === session.col?.starter);
+};
 const CODE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 const newCode = () => Array.from({ length: 5 }, () => CODE_CHARS[Math.floor(Math.random() * CODE_CHARS.length)]).join("");
 const players = (l) => Object.entries(l.players || {}).sort((a, b) => a[1].joinedAt - b[1].joinedAt);
-const me = () => ({ name: session.profile.name, champ: BABIES[0].id, ready: false, joinedAt: fb.now() });
+const me = () => ({ name: session.profile.name, champ: (myBabies()[0] || BABIES[0]).id, ready: false, joinedAt: fb.now() });
 
 // Un pulsante che chiede conferma con un secondo tocco.
 function confirmTap(btn, label, fn) {
@@ -115,11 +122,12 @@ export function renderLobby(root, code) {
       }).join("")}${Array.from({ length: l.max - ps.length }, () => `<div class="seat empty-seat"><span class="mu">Posto libero</span></div>`).join("")}</div>
       ${mine ? `
         <h3 class="sect">Il tuo Campione</h3>
-        <div class="picks">${BABIES.map((c) => `
+        <div class="picks">${myBabies().map((c) => `
           <button class="pick" data-c="${c.id}" aria-pressed="${mine.champ === c.id}">
             <img src="${c.img}" alt="" loading="lazy"><b>${esc(c.name)}</b>
             <span class="mu">${ICON.sword} ${c.atk} · ${ICON.heart} ${c.ps} · ${c.role}</span>
           </button>`).join("")}</div>
+        ${myBabies().length < BABIES.length ? `<p class="note">Gli altri Campioni si sbloccano completando la loro linea in <a href="#/collezione">Collezione</a>.</p>` : ""}
         <div class="actions">
           <button class="btn" id="ready">${mine.ready ? "Non sono pronto" : "Sono pronto"}</button>
           ${isHost ? `<button class="btn" id="start" disabled>Inizia partita</button>` : ""}

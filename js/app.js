@@ -4,7 +4,7 @@ import { session } from "./session.js";
 import { renderAlbum } from "./views/album.js";
 import { renderRules, renderNews } from "./views/pages.js";
 import { openDetail } from "./views/detail.js";
-import { renderLogin, renderOnboard, renderWaiting } from "./views/gate.js";
+import { renderLogin, renderOnboard, renderWaiting, renderStarter } from "./views/gate.js";
 import { renderLobbies, renderLobby } from "./views/lobby.js";
 import { renderRanking, renderCollection } from "./views/social.js";
 import { renderMore, renderAdmin } from "./views/more.js";
@@ -79,12 +79,14 @@ function route() {
   const gate = session.user === undefined ? "loading"
     : !session.user ? "login"
     : session.profile === undefined || session.admin === undefined ? "loading"
-    : !session.profile && !session.admin ? "onboard"
-    : !session.approved ? "waiting" : null;
+    : !session.profile ? "onboard"
+    : !session.approved ? "waiting"
+    : (watchCol(), session.col === undefined) ? "loading"
+    : !session.col?.starter ? "starter" : null;
   document.body.classList.toggle("gated", !!gate);
   if (gate) {
     if (dialog.open) dialog.close();
-    const R = { loading: (r) => (r.innerHTML = `<p class="empty">Caricamento…</p>`), login: renderLogin, onboard: renderOnboard, waiting: renderWaiting };
+    const R = { loading: (r) => (r.innerHTML = `<p class="empty">Caricamento…</p>`), login: renderLogin, onboard: renderOnboard, waiting: renderWaiting, starter: renderStarter };
     current = null; // le schermate d'ingresso si ridisegnano sempre
     if (cleanup) { cleanup(); cleanup = null; }
     R[gate](main);
@@ -118,12 +120,25 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catc
 
 // ── Sessione: account Google, profilo e permessi ──
 session.user = undefined;
-let offProfile = null, offAdmin = null;
+let offProfile = null, offAdmin = null, offCol = null;
+// La collezione si ascolta solo dopo l'approvazione: prima le regole non permettono di leggerla.
+function watchCol() {
+  if (offCol || !session.user) return;
+  const uid = session.user.uid;
+  offCol = fb.watch(`collections/${uid}`, (c) => {
+    const first = session.col === undefined;
+    const had = !!session.col?.starter;
+    session.col = c || {};
+    if (first || had !== !!session.col.starter) { current = null; route(); }
+  }, (e) => { console.error(e); session.col = {}; offCol = () => {}; route(); });
+}
 fb.onAuth((u) => {
-  offProfile?.(); offAdmin?.();
+  offProfile?.(); offAdmin?.(); offCol?.();
+  offCol = null;
   session.user = u;
   session.profile = undefined;
   session.admin = undefined;
+  session.col = undefined;
   current = null;
   if (u) {
     offProfile = fb.watch(`users/${u.uid}`, (p) => { session.profile = p; current = null; route(); },

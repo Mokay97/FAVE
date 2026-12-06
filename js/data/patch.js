@@ -4,7 +4,20 @@
 
 export const PATCH = [
   {
-    v: "0.4.0", d: "", t: "Fondamenta (in sviluppo)",
+    v: "0.4.1", d: "2026-12-06", t: "Collezione e sblocchi",
+    c: [
+      ["Novità", "0.4.1-05 · Al primo accesso scegli il tuo Campione di partenza e ricevi la sua linea completa."],
+      ["Novità", "0.4.1-06 · Nelle stanze puoi scegliere solo i Campioni di cui possiedi la linea completa."],
+      ["Novità", "0.4.1-07 · I doppioni diventano Frammenti (1 per una Comune, 2 per una Rara), con cui costruisci le carte che ti mancano (3 o 6 Frammenti). Le copie in più già trovate vengono convertite."],
+      ["Novità", "0.4.1-04 · Regole 1.1: decisi i 13 punti aperti e aggiunta la sezione Progressione e premi."],
+      ["Bilanciamento", "0.4.1-03 · Set Base 1.1: Radicchio fa ottenere 1 Benedizione, senza distinzione tra minori e maggiori."],
+      ["Correzione", "0.4.1-01 · Un amministratore senza profilo passa comunque dalla scelta del nome."],
+      ["Correzione", "0.4.1-02 · Nel pannello Amministrazione una data di richiesta mancante non mostra più un errore."],
+      ["Correzione", "0.4.1-08 · Cambiare il nome al tavolo funziona anche con un profilo senza data di iscrizione."],
+    ],
+  },
+  {
+    v: "0.4.0", d: "2026-12-05", t: "Fondamenta",
     c: [
       ["Novità", "0.4.0-01 · Carte disegnate in codice: testo più leggibile, icone per Fave, Superfave, Passive e Reazioni."],
       ["Novità", "0.4.0-02 · Illustrazioni in alta risoluzione e formato leggero (da 48 MB a 4 MB)."],

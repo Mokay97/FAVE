@@ -4,6 +4,7 @@ import { session } from "../session.js";
 import { esc } from "../ui/card.js";
 import { attempt, toast, errMsg } from "../ui/dom.js";
 import { ICON } from "../ui/icons.js";
+import { LINES, byId } from "../data/cards.js";
 
 const FRIENDS = ["Ivan", "Ferdy", "Fe", "Greta", "Giada", "Fabio", "Gabri", "Mari"];
 
@@ -43,6 +44,42 @@ export function renderOnboard(root) {
     attempt(() => fb.write(`users/${session.user.uid}`, { name, status: "pending", createdAt: fb.now() }));
   };
   root.querySelector("#out").onclick = () => fb.signOut();
+}
+
+// Scelta del Campione di partenza: si riceve la linea completa (Regole 1.1 › Progressione e premi).
+export function renderStarter(root) {
+  const lines = Object.entries(LINES);
+  root.innerHTML = `<section class="gate"><div class="gate-card wide">
+    <p class="gate-logo">FAVE</p>
+    <h2>Scegli il tuo Campione</h2>
+    <p>Ricevi la sua linea completa e puoi usarlo subito in partita. Le altre linee le sblocchi con gli Spiriti Favolosi.</p>
+    <div class="starters">${lines.map(([id, L]) => {
+      const cs = L.cards.map((c) => byId[c]);
+      const baby = cs[0];
+      return `<button class="starter" data-line="${id}">
+        <span class="starter-imgs">${cs.map((c) => `<img src="${c.img}" alt="" loading="lazy">`).join("")}</span>
+        <b>${esc(baby.name)}</b>
+        <span class="mu small">${cs.map((c) => esc(c.name)).join(" → ")}</span>
+        <span class="mu small">${esc(baby.role)} · ${ICON.sword} ${baby.atk} · ${ICON.heart} ${baby.ps}</span>
+      </button>`;
+    }).join("")}</div>
+    <p class="mu small" id="pickmsg">La scelta è definitiva.</p>
+  </div></section>`;
+  root.querySelectorAll(".starter").forEach((b) => (b.onclick = () => {
+    if (b.dataset.armed) return choose(b.dataset.line);
+    root.querySelectorAll(".starter").forEach((x) => { delete x.dataset.armed; x.setAttribute("aria-pressed", "false"); });
+    b.dataset.armed = "1";
+    b.setAttribute("aria-pressed", "true");
+    root.querySelector("#pickmsg").textContent = `Tocca ancora ${byId[LINES[b.dataset.line].cards[0]].name} per confermare. La scelta è definitiva.`;
+  }));
+  const choose = (line) => attempt(() => fb.tx(`collections/${session.user.uid}`, (cur) => {
+    cur = cur || {};
+    if (cur.starter) return; // già scelto
+    cur.starter = line;
+    cur.own = { ...(cur.own || {}) };
+    LINES[line].cards.forEach((id) => { if (!cur.own[id]) cur.own[id] = 1; });
+    return cur;
+  }));
 }
 
 export function renderWaiting(root) {
