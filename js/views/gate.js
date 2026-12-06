@@ -72,14 +72,7 @@ export function renderStarter(root) {
     b.setAttribute("aria-pressed", "true");
     root.querySelector("#pickmsg").textContent = `Tocca ancora ${byId[LINES[b.dataset.line].cards[0]].name} per confermare. La scelta è definitiva.`;
   }));
-  const choose = (line) => attempt(() => fb.tx(`collections/${session.user.uid}`, (cur) => {
-    cur = cur || {};
-    if (cur.starter) return; // già scelto
-    cur.starter = line;
-    cur.own = { ...(cur.own || {}) };
-    LINES[line].cards.forEach((id) => { if (!cur.own[id]) cur.own[id] = 1; });
-    return cur;
-  }));
+  const choose = (line) => attempt(() => fb.call("chooseStarter", { line }));
 }
 
 export function renderWaiting(root) {

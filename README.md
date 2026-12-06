@@ -2,7 +2,7 @@
 
 Il gioco di carte FAVE in versione web: album, regole e (presto) partite online.
 
-**Versioni attuali:** App 0.4.1 · Regole 1.1 · Set Base 1.1 · ambiente fave-test
+**Versioni attuali:** App 0.5.0 · Regole 1.1 · Set Base 1.1 · ambiente fave-test
 
 ## Pubblicare su GitHub Pages
 
@@ -13,12 +13,36 @@ Il gioco di carte FAVE in versione web: album, regole e (presto) partite online.
 L'app usa moduli JavaScript: aprendo `index.html` con doppio clic dal computer la pagina resta vuota.
 Per provarla in locale serve un piccolo server, per esempio `npx serve .` dalla cartella.
 
-## Aggiornare alla 0.4.1
+## Pubblicare l'arbitro e le regole (dalla 0.5.0)
 
-1. **Prima le regole:** Realtime Database › Regole, incolla il nuovo `database.rules.json` e premi Pubblica (aggiunge Campione di partenza e Frammenti).
-2. **Poi i file:** carica il contenuto dello zip nella radice del repository, sostituendo quelli esistenti.
+Dalla 0.5.0 il gioco ha un arbitro sul server (cartella `functions`). Si pubblica dal computer con lo strumento di Firebase;
+lo stesso comando pubblica anche le regole del database, quindi non serve più incollarle a mano.
 
-Se carichi i file prima delle regole, la scelta del Campione di partenza risponde "Operazione non permessa" finché le regole non sono pubblicate.
+**Una volta sola**
+
+1. Installa **Node.js** versione 22 o successiva (LTS) da nodejs.org.
+2. Apri il terminale (su Windows: *PowerShell*) e scrivi:
+   `npm install -g firebase-tools`
+   poi `firebase login` e accedi con lo stesso account Google di Firebase.
+   Su Windows, se compare un errore sull'esecuzione degli script, scrivi una volta
+   `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` e conferma.
+
+**A ogni versione**
+
+1. Estrai lo zip in una cartella del computer, per esempio `Documenti\FAVE`.
+2. Nel terminale entra nella cartella: `cd Documenti\FAVE` (o il percorso dove l'hai estratta).
+3. Installa le librerie dell'arbitro: `cd functions`, poi `npm install`, poi `cd ..`
+4. Pubblica arbitro e regole: `firebase deploy --only functions,database`
+   - se chiede di attivare dei servizi (API), rispondi sì;
+   - se chiede quanti giorni tenere le vecchie immagini delle Functions, rispondi **1**;
+   - la prima volta ci vogliono alcuni minuti; se fallisce subito dopo aver attivato i servizi, rilancia lo stesso comando.
+5. Carica su GitHub il contenuto dello zip come sempre, **senza** la cartella `functions/node_modules`
+   creata al punto 3 (sono migliaia di file e non servono al sito).
+
+Prima l'arbitro, poi il sito: così l'app trova già le funzioni nuove quando si aggiorna.
+
+**Collaudi** (facoltativi): nella cartella `functions`, `npm test` gioca centinaia di partite simulate
+e prova l'arbitro con un database in memoria.
 
 ## Aggiornare il sito già pubblicato (dalla 0.3.0)
 
@@ -31,7 +55,7 @@ Perché funzioni:
 
 Le collezioni salvate sui telefoni dalla vecchia app restano lì: in Collezione il gioco propone di importarle.
 
-**A ogni nuovo rilascio** cambia il nome della cache in `sw.js` (`const V = "fave-v4.1"` → per esempio `"fave-v5.0"`)
+**A ogni nuovo rilascio** cambia il nome della cache in `sw.js` (`const V = "fave-v5.0"` → per esempio `"fave-v5.1"`)
 e, se aggiungi file JavaScript o CSS, aggiungili all'elenco `CORE` nello stesso file.
 
 ## Primo avvio con Firebase (una volta sola)
@@ -49,11 +73,13 @@ Ogni amico fa solo il punto 4 e aspetta la tua approvazione.
 
 ```
 index.html              pagina unica dell'app
-database.rules.json     regole di sicurezza da incollare nella console Firebase
+database.rules.json     regole di sicurezza (pubblicate da firebase deploy)
 js/config.js            configurazione Firebase (fave-test)
 js/firebase.js          unico punto di contatto con Firebase
 js/session.js           utente collegato e permessi
 js/progress.js          linee, sblocchi e Frammenti
+firebase.json, .firebaserc   configurazione per firebase deploy
+functions/              l'arbitro: Cloud Functions (index.js, handlers.js) e motore di gioco (engine/)
 manifest.webmanifest    permette "Aggiungi a schermata Home" (non cambiare id, start_url, scope)
 sw.js                   service worker: aggiornamenti automatici e uso senza rete
 icon-192.png, icon-512.png   icone dell'app installata

@@ -185,6 +185,6 @@ export const RULES = [
 <tr><td>5</td><td>60</td><td>5</td><td>5</td></tr>
 <tr><td>6</td><td>70</td><td>5</td><td>6</td></tr>
 </table></div>
-<p class="mu">Premi in partita, Spiriti automatici e adattamento entrano in funzione con il tavolo di gioco (0.5.0). Fino ad allora gli Spiriti li assegna l'amministratore.</p>`,
+<p class="mu">Al tavolo l'arbitro applica da solo premi, adattamento e, a fine partita, Spiriti e imprese.</p>`,
   },
 ];

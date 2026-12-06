@@ -6,6 +6,7 @@ import { renderRules, renderNews } from "./views/pages.js";
 import { openDetail } from "./views/detail.js";
 import { renderLogin, renderOnboard, renderWaiting, renderStarter } from "./views/gate.js";
 import { renderLobbies, renderLobby } from "./views/lobby.js";
+import { renderTable } from "./views/table.js";
 import { renderRanking, renderCollection } from "./views/social.js";
 import { renderMore, renderAdmin } from "./views/more.js";
 import { ICON } from "./ui/icons.js";
@@ -26,6 +27,7 @@ const PAGES = {
   album: { tab: "album", title: "Album", render: renderAlbum },
   partite: { tab: "partite", title: "Partite", render: renderLobbies },
   partita: { tab: "partite", title: "Stanza", render: renderLobby },
+  tavolo: { tab: "partite", title: "Tavolo", render: renderTable },
   collezione: { tab: "collezione", title: "Collezione", render: renderCollection },
   classifica: { tab: "classifica", title: "Classifica", render: renderRanking },
   altro: { tab: "altro", title: "Altro", render: renderMore },

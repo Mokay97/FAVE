@@ -6,7 +6,7 @@ import { renderCard, fitCards, esc } from "../ui/card.js";
 import { attempt, toast, fmtNum } from "../ui/dom.js";
 import { ICON } from "../ui/icons.js";
 import { oldCollections, markImported } from "./migrate.js";
-import { POOL, FRAG, addCard, normalize, needsNormalize, unlockedLines, owns, craftCost } from "../progress.js";
+import { POOL, FRAG, unlockedLines, owns, craftCost } from "../progress.js";
 
 // Unisce più ascolti in un'unica funzione di pulizia.
 function watchAll(paths, draw) {
@@ -38,17 +38,8 @@ export function renderRanking(root) {
 
 // ── Collezione ────────────────────────────────────────────
 // Busta: 3 Campioni, 20% di Rara per carta. I doppioni diventano Frammenti (Regole 1.1 › Progressione e premi).
-// Nella 0.5.0 l'estrazione passerà sul server.
+// Buste, costruzione e import li gestisce l'arbitro sul server: il browser mostra soltanto.
 export const PACK = { cost: 1, size: 3, rare: 0.2 };
-
-function drawPack() {
-  return Array.from({ length: PACK.size }, () => {
-    const rare = Math.random() < PACK.rare;
-    let q = POOL.filter((c) => (c.rarity !== "C") === rare);
-    if (!q.length) q = POOL;
-    return q[Math.floor(Math.random() * q.length)].id;
-  });
-}
 
 let viewing = null; // di chi sto guardando la collezione
 let lastPack = [];
@@ -65,7 +56,6 @@ export function renderCollection(root) {
     <div id="lines"></div>`;
 
   let lastD = null;
-  let normalizing = false;
   const draw = (d) => {
     lastD = d;
     const users = approvedUsers(d.users);
@@ -74,18 +64,11 @@ export function renderCollection(root) {
     const spent = mineCol.spent || 0;
     const avail = Math.max(0, (st.spirits || 0) - spent);
     const frags = mineCol.fragments || 0;
-    const pendingOld = !mineCol.opened && oldCollections().length > 0;
+    const pendingOld = !mineCol.opened && !mineCol.imported && oldCollections().length > 0;
     const mine = viewing === uid;
     const col = (d.collections || {})[viewing] || {};
     const count = POOL.filter((c) => owns(col, c.id)).length;
     const unlocked = unlockedLines(col);
-
-    // Le copie in più delle versioni precedenti diventano Frammenti, una volta sola.
-    if (needsNormalize(mineCol) && !normalizing) {
-      normalizing = true;
-      fb.tx(`collections/${uid}`, (cur) => { if (!cur || !normalize(cur)) return; return cur; })
-        .catch((e) => console.error(e)).finally(() => (normalizing = false));
-    }
 
     root.querySelector("#top").innerHTML = `
       <div class="panel spirits">
@@ -129,35 +112,20 @@ export function renderCollection(root) {
     drawMigrate(root, uid, mineCol, st, () => draw(lastD));
     fitCards(root);
 
-    root.querySelector("#open").onclick = async () => {
-      let drawn = [];
-      const res = await attempt(() => fb.tx(`collections/${uid}`, (cur) => {
-        cur = cur || {};
-        if ((cur.spent || 0) + PACK.cost > (st.spirits || 0)) return; // annulla: niente Spiriti
-        drawn = drawPack().map((id) => [id, addCard(cur, id)]);
-        cur.spent = (cur.spent || 0) + PACK.cost;
-        cur.opened = (cur.opened || 0) + 1;
-        return cur;
-      }));
-      if (res && res.committed) { lastPack = drawn; viewing = uid; draw(lastD); }
-      else if (res) toast("Non hai Spiriti a sufficienza.", true);
+    root.querySelector("#open").onclick = async (e) => {
+      e.currentTarget.disabled = true;
+      const res = await attempt(() => fb.call("openPack"));
+      if (res && res.drawn) { lastPack = res.drawn; viewing = uid; draw(lastD); }
+      else draw(lastD);
     };
   };
 
   async function craft(id) {
-    const cost = craftCost(id);
-    const res = await attempt(() => fb.tx(`collections/${uid}`, (cur) => {
-      cur = cur || {};
-      if (owns(cur, id) || (cur.fragments || 0) < cost) return;
-      cur.fragments -= cost;
-      cur.own = { ...(cur.own || {}), [id]: 1 };
-      return cur;
-    }));
-    if (res && res.committed) {
+    const res = await attempt(() => fb.call("craft", { card: id }));
+    if (res && res.ok) {
       const c = byId[id];
-      const nowLine = unlockedLines(res.val).includes(c.line);
-      toast(nowLine ? `${c.name} costruita: linea completa, ora puoi usarla in partita!` : `${c.name} costruita`);
-    } else if (res) toast("Frammenti insufficienti.", true);
+      toast(res.lineComplete ? `${c.name} costruita: linea completa, ora puoi usarla in partita!` : `${c.name} costruita`);
+    }
   }
 
   return watchAll(["users", "stats", "collections"], draw);
@@ -167,7 +135,7 @@ export function renderCollection(root) {
 // Le carte già possedute (per esempio quelle del Campione di partenza) diventano Frammenti.
 function drawMigrate(root, uid, mineCol, st, redraw) {
   const el = root.querySelector("#migrate");
-  const found = !mineCol.opened ? oldCollections() : [];
+  const found = !mineCol.opened && !mineCol.imported ? oldCollections() : [];
   if (!found.length) { el.innerHTML = ""; return; }
   el.innerHTML = `<div class="panel">
     <h3>${ICON.gift} Collezione della vecchia app</h3>
@@ -177,16 +145,8 @@ function drawMigrate(root, uid, mineCol, st, redraw) {
   el.querySelector("#skipimp").onclick = () => { markImported(); redraw(); };
   el.querySelectorAll("[data-imp]").forEach((b) => (b.onclick = async () => {
     const f = found[+b.dataset.imp];
-    const res = await attempt(() => fb.tx(`collections/${uid}`, (cur) => {
-      cur = cur || {};
-      if (cur.opened) return; // ha già aperto buste nel nuovo FAVE: non mescolo
-      for (const [id, n] of Object.entries(f.own)) for (let i = 0; i < n; i++) addCard(cur, id);
-      cur.spent = Math.max(cur.spent || 0, Math.min(f.spent, st.spirits || 0));
-      cur.opened = f.opened || 0;
-      return cur;
-    }));
-    if (res && res.committed) { markImported(); toast("Collezione importata"); redraw(); }
-    else if (res) toast("Hai già aperto buste nel nuovo FAVE: import annullato.", true);
+    const res = await attempt(() => fb.call("importOld", { own: f.own, spent: f.spent, opened: f.opened }));
+    if (res && res.ok) { markImported(); toast("Collezione importata"); redraw(); }
   }));
 }
 

@@ -11,4 +11,5 @@ export const firebaseConfig = {
   appId: "1:79195071633:web:2a394dab8ec7fa577e0b30",
 };
 
+export const FUNCTIONS_REGION = "europe-west1";
 export const ENV = "test"; // "test" su fave-test, "" in produzione

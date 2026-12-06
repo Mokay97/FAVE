@@ -3,7 +3,7 @@ import { SET } from "./data/cards.js";
 import { RULES_VERSION } from "./data/rules.js";
 
 export const VERSION = {
-  app: "0.4.1",
+  app: "0.5.0",
   stage: "", // "" quando la versione è rilasciata
   rules: RULES_VERSION,
   set: `${SET.code} ${SET.version}`,

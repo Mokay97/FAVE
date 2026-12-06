@@ -5,11 +5,13 @@ import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRe
   from "https://www.gstatic.com/firebasejs/13.2.0/firebase-auth.js";
 import { getDatabase, ref, onValue, get, set, update, remove, runTransaction, serverTimestamp }
   from "https://www.gstatic.com/firebasejs/13.2.0/firebase-database.js";
-import { firebaseConfig } from "./config.js";
+import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/13.2.0/firebase-functions.js";
+import { firebaseConfig, FUNCTIONS_REGION } from "./config.js";
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getDatabase(app);
+const functions = getFunctions(app, FUNCTIONS_REGION);
 const r = (path) => (path ? ref(db, path) : ref(db));
 
 // Nell'app installata su iPhone la finestra di accesso non riesce a comunicare con l'app:
@@ -42,4 +44,6 @@ export const fb = {
     return { committed: res.committed, val: res.snapshot.val() };
   },
   now: () => serverTimestamp(),
+  // Chiama l'arbitro (Cloud Functions): partite, buste, collezione.
+  call: async (name, data = {}) => (await httpsCallable(functions, name)(data)).data,
 };

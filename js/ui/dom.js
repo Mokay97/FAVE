@@ -16,6 +16,10 @@ export function toast(msg, bad = false) {
 
 export function errMsg(e) {
   const c = String(e?.code || e?.message || e);
+  // Rifiuti dell'arbitro: il messaggio è già scritto per il giocatore.
+  if (c.startsWith("functions/") && !/internal|unavailable|deadline/.test(c) && e.message) return e.message;
+  if (c.includes("functions/unavailable") || c.includes("functions/deadline")) return "L'arbitro non risponde: riprova tra poco.";
+  if (c.includes("functions/internal")) return e.message || "Errore dell'arbitro: riprova tra poco.";
   if (c.includes("PERMISSION_DENIED") || c.includes("permission")) return "Operazione non permessa.";
   if (c.includes("popup-closed") || c.includes("cancelled-popup")) return "Accesso annullato.";
   if (c.includes("popup-blocked")) return "Il browser ha bloccato la finestra di accesso: consenti i popup e riprova.";

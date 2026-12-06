@@ -50,6 +50,7 @@ export function renderLobbies(root) {
         <input id="code" maxlength="5" placeholder="ES. K7Q2M" autocapitalize="characters" autocomplete="off"></label>
       <button class="btn ghost" type="submit">Entra</button>
     </form>
+    <div id="mine"></div>
     <h3 class="sect">Stanze aperte</h3>
     <div id="list" class="list"><p class="empty">Caricamento…</p></div>`;
 
@@ -72,7 +73,13 @@ export function renderLobbies(root) {
     location.hash = `#/partita/${c}`;
   };
 
-  return fb.watch("lobbies", (all) => {
+  const offMine = fb.watch(`activeGames/${session.user.uid}`, (g) => {
+    const list = Object.entries(g || {}).sort((a, b) => b[1].at - a[1].at);
+    root.querySelector("#mine").innerHTML = list.length ? `<h3 class="sect">Le tue partite in corso</h3><div class="list">${list.map(([id, x]) => `
+      <a class="item live" href="#/tavolo/${id}"><span class="item-main"><b>${esc(x.name || "Partita")}</b><span class="mu">Iniziata alle ${new Date(x.at).toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" })}</span></span>
+      <span class="pill ok">Riprendi</span>${ICON.arrow}</a>`).join("")}</div>` : "";
+  });
+  const offList = fb.watch("lobbies", (all) => {
     const open = Object.entries(all || {}).filter(([, l]) => l.status === "open")
       .sort((a, b) => b[1].createdAt - a[1].createdAt);
     root.querySelector("#list").innerHTML = open.length ? open.map(([id, l]) => {
@@ -83,6 +90,7 @@ export function renderLobbies(root) {
         <span class="pill">${ps.length}/${l.max}</span>${ICON.arrow}</a>`;
     }).join("") : `<p class="empty">Nessuna stanza aperta. Creane una!</p>`;
   });
+  return () => { offMine(); offList(); };
 }
 
 export function renderLobby(root, code) {
@@ -95,6 +103,11 @@ export function renderLobby(root, code) {
       root.innerHTML = `<h2 class="title">Stanza ${esc(code)}</h2>
         <p class="lead">Questa stanza non esiste o è stata chiusa.</p>
         <a class="btn ghost" href="#/partite">Torna alle partite</a>`;
+      return;
+    }
+    if (l.game) {
+      if (l.players?.[uid]) { location.hash = `#/tavolo/${l.game}`; return; }
+      root.innerHTML = `<h2 class="title">${esc(l.name)}</h2><p class="lead">La partita è già iniziata.</p><a class="btn ghost" href="#/partite">Torna alle partite</a>`;
       return;
     }
     const ps = players(l);
@@ -130,10 +143,10 @@ export function renderLobby(root, code) {
         ${myBabies().length < BABIES.length ? `<p class="note">Gli altri Campioni si sbloccano completando la loro linea in <a href="#/collezione">Collezione</a>.</p>` : ""}
         <div class="actions">
           <button class="btn" id="ready">${mine.ready ? "Non sono pronto" : "Sono pronto"}</button>
-          ${isHost ? `<button class="btn" id="start" disabled>Inizia partita</button>` : ""}
+          ${isHost ? `<button class="btn" id="start"${allReady ? "" : " disabled"}>Inizia partita</button>` : ""}
           <button class="btn ghost" id="leave">${isHost ? "Chiudi la stanza" : "Esci dalla stanza"}</button>
         </div>
-        ${isHost ? `<p class="note">${allReady ? "Tutti pronti!" : "Si parte quando tutti sono pronti."} Il tavolo di gioco arriva con la versione 0.5.0: per ora la stanza serve a ritrovarsi e scegliere i Campioni.</p>` : ""}`
+        <p class="note">${allReady ? (isHost ? "Tutti pronti: puoi iniziare!" : "Tutti pronti: aspettiamo che l'host inizi.") : "Si parte quando almeno 2 giocatori sono pronti."}</p>`
       : `<div class="actions">${full ? `<p class="note">La stanza è piena.</p>`
           : `<button class="btn" id="join">Entra nella stanza</button>`}</div>`}`;
 
@@ -145,6 +158,12 @@ export function renderLobby(root, code) {
       attempt(() => fb.write(`${path}/players/${uid}`, me())));
     root.querySelectorAll(".pick").forEach((b) => (b.onclick = () =>
       attempt(() => fb.patch(`${path}/players/${uid}`, { champ: b.dataset.c, ready: false }))));
+    root.querySelector("#start")?.addEventListener("click", async (e) => {
+      e.currentTarget.disabled = true;
+      const res = await attempt(() => fb.call("startGame", { lobby: code }));
+      if (res && res.gid) location.hash = `#/tavolo/${res.gid}`;
+      else e.currentTarget.disabled = false;
+    });
     root.querySelector("#ready")?.addEventListener("click", () =>
       attempt(() => fb.patch(`${path}/players/${uid}`, { ready: !mine.ready })));
     const leave = root.querySelector("#leave");

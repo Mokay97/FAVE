@@ -43,7 +43,7 @@ export function renderAdmin(root) {
     <h3 class="sect">In attesa di approvazione</h3>
     <div id="pending" class="list"></div>
     <h3 class="sect">Giocatori</h3>
-    <p class="mu small">Fino al tavolo della 0.5.0, vittorie, partite e Spiriti si registrano qui a mano. Ogni vittoria vale uno Spirito.</p>
+    <p class="mu small">Vittorie, partite e Spiriti si aggiornano da soli a fine partita. Qui puoi correggerli a mano se serve.</p>
     <div class="tbl panel flush"><table><thead><tr><th>Giocatore</th><th class="num">Vittorie</th><th class="num">Partite</th><th class="num">Spiriti</th><th></th></tr></thead>
     <tbody id="users"></tbody></table></div>
     <p class="note">Per nominare un altro amministratore: console Firebase › Realtime Database › Dati, nodo <code>admins</code>, aggiungi il suo codice utente con valore <code>true</code>.</p>`;

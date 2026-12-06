@@ -4,6 +4,19 @@
 
 export const PATCH = [
   {
+    v: "0.5.0", d: "2026-12-06", t: "Il tavolo di gioco",
+    c: [
+      ["Novità", "0.5.0-01 · Si gioca nell'app! Un arbitro sul server mescola, tira i dadi e gestisce turni, Fave, Shop, mani nascoste, attacco base, costi delle abilità, veleno, KO, Favus con la Lancia dello Spirito, Guardiano e vittoria."],
+      ["Novità", "0.5.0-01 · Pannello effetti per applicare le carte (danni, cure, veleni, Fave, Benedizioni e Maledizioni, dadi…), tutto scritto nel registro della partita."],
+      ["Novità", "0.5.0-01 · Reazioni: Voodoo e Contrappasso si giocano entro 20 secondi; chi non gioca entro 3 minuti salta il turno; l'host può saltare un turno o annullare la partita."],
+      ["Novità", "0.5.0-01 · Fave per i danni (1 ogni 10 a Favus, 2 per il colpo finale, 1 ogni 15 agli avversari) e partite adattate al numero di giocatori."],
+      ["Novità", "0.5.0-02 · Buste, Frammenti, Campione di partenza e import passano dall'arbitro: niente più trucchi."],
+      ["Novità", "0.5.0-03 · A fine partita Spiriti, imprese e classifica si aggiornano da soli."],
+      ["Novità", "0.5.0-04 · Ogni partita viene registrata per il bilanciamento."],
+      ["Nota", "Gli scambi tra giocatori e gli effetti automatici delle carte arrivano con la 0.6.0."],
+    ],
+  },
+  {
     v: "0.4.1", d: "2026-12-06", t: "Collezione e sblocchi",
     c: [
       ["Novità", "0.4.1-05 · Al primo accesso scegli il tuo Campione di partenza e ricevi la sua linea completa."],

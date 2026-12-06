@@ -1,0 +1,14 @@
+{
+  "database": {
+    "rules": "database.rules.json"
+  },
+  "functions": [
+    {
+      "source": "functions",
+      "codebase": "default",
+      "runtime": "nodejs22",
+      "ignore": ["node_modules", "test", ".git", "firebase-debug.log", "firebase-debug.*.log", "*.local"],
+      "predeploy": ["node functions/sync-cards.mjs"]
+    }
+  ]
+}
