@@ -1,0 +1,16 @@
+{
+  "name": "fave-functions",
+  "description": "Arbitro di FAVE: Cloud Functions per partite, buste e collezione",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "engines": { "node": "22" },
+  "scripts": {
+    "sync": "node sync-cards.mjs",
+    "test": "node test/simulate.mjs 200 && node test/handlers.mjs"
+  },
+  "dependencies": {
+    "firebase-admin": "^14.5.1",
+    "firebase-functions": "^7.4.0"
+  }
+}
