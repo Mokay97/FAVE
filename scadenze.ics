@@ -1,0 +1,334 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Giappone27//IT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Giappone ’27 – scadenze
+X-WR-TIMEZONE:Europe/Rome
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+BEGIN:VEVENT
+UID:pass@giappone27
+DTSTAMP:20261209T092119Z
+DTSTART;VALUE=DATE:20261130
+DTEND;VALUE=DATE:20261201
+SUMMARY:Giappone ’27: Controllare la validità dei passaporti
+DESCRIPTION:Personale. Devono coprire tutto il soggiorno. Per turismo fino a 90 giorni gli italiani non hanno bisogno di visto
+BEGIN:VALARM
+TRIGGER:-PT9H
+ACTION:DISPLAY
+DESCRIPTION:Promemoria
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ass@giappone27
+DTSTAMP:20261209T092119Z
+DTSTART;VALUE=DATE:20261215
+DTEND;VALUE=DATE:20261216
+SUMMARY:Giappone ’27: Assicurazione di viaggio
+DESCRIPTION:Di gruppo. Farla presto: copre anche eventuali cancellazioni. Nel budget è ancora da pagare
+BEGIN:VALARM
+TRIGGER:-PT9H
+ACTION:DISPLAY
+DESCRIPTION:Promemoria
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cena@giappone27
+DTSTAMP:20261209T092119Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:Giappone ’27: Cena al banco a Ebisu (9/3\, per sei)
+DESCRIPTION:Di gruppo. Prenotare con 1–2 mesi d'anticipo su Tabelog o TableCheck\, anche in inglese
+BEGIN:VALARM
+TRIGGER:-PT9H
+ACTION:DISPLAY
+DESCRIPTION:Promemoria
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dis@giappone27
+DTSTAMP:20261209T092119Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Giappone ’27: Biglietti DisneySea (10/3)
+DESCRIPTION:Di gruppo. Le vendite aprono il 10 gennaio alle 14 ora giapponese (le 6 del mattino in Italia)\, due mesi prima della visita. Poi\, nel parco\, Premier Access per Fantasy Springs dall'app
+BEGIN:VALARM
+TRIGGER:-PT9H
+ACTION:DISPLAY
+DESCRIPTION:Promemoria
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:usj@giappone27
+DTSTAMP:20261209T092119Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
+SUMMARY:Giappone ’27: Universal Studios ed Express Pass (16/3)
+DESCRIPTION:Di gruppo. Le vendite aprono circa 60 giorni prima\, a mezzanotte ora giapponese (le 16 del giorno prima in Italia). L'Express Pass include l'ingresso a Super Nintendo World e va via in fretta
+BEGIN:VALARM
+TRIGGER:-PT9H
+ACTION:DISPLAY
+DESCRIPTION:Promemoria
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tlb@giappone27
+DTSTAMP:20261209T092119Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+SUMMARY:Giappone ’27: teamLab Borderless (18/3\, verso le 15:30)
+DESCRIPTION:Di gruppo. Biglietti con data e ora sul sito ufficiale\, disponibili circa due mesi prima
+BEGIN:VALARM
+TRIGGER:-PT9H
+ACTION:DISPLAY
+DESCRIPTION:Promemoria
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ina1@giappone27
+DTSTAMP:20261209T092119Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Giappone ’27: INA House Nijojo: reception aperta alle 6:45 del 15/3?
+DESCRIPTION:Di gruppo. Serve per spedire le valigie a Tokyo\; in alternativa si spedisce da un konbini
+BEGIN:VALARM
+TRIGGER:-PT9H
+ACTION:DISPLAY
+DESCRIPTION:Promemoria
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ina2@giappone27
+DTSTAMP:20261209T092119Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Giappone ’27: INA House Nijojo: custodisce le valigie dal 12/3?
+DESCRIPTION:Di gruppo. Arrivano il giorno prima del check-in
+BEGIN:VALARM
+TRIGGER:-PT9H
+ACTION:DISPLAY
+DESCRIPTION:Promemoria
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:vin1@giappone27
+DTSTAMP:20261209T092119Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Giappone ’27: Hotel Vintage: custodisce le valigie dal 16–17/3 fino al 18?
+DESCRIPTION:Di gruppo. Meglio farselo confermare per iscritto
+BEGIN:VALARM
+TRIGGER:-PT9H
+ACTION:DISPLAY
+DESCRIPTION:Promemoria
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:mb1@giappone27
+DTSTAMP:20261209T092119Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Giappone ’27: Morning Box: check-in serale il 16/3
+DESCRIPTION:Di gruppo. Si arriva verso le 20:30 dopo Universal: confermate che il check-in tardi va bene. Gli zaini durante il giorno vanno negli armadietti di Universal City
+BEGIN:VALARM
+TRIGGER:-PT9H
+ACTION:DISPLAY
+DESCRIPTION:Promemoria
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:mb2@giappone27
+DTSTAMP:20261209T092119Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Giappone ’27: Morning Box: capsule o camere?
+DESCRIPTION:Di gruppo. Nei capsule hotel i piani sono spesso separati tra uomini e donne
+BEGIN:VALARM
+TRIGGER:-PT9H
+ACTION:DISPLAY
+DESCRIPTION:Promemoria
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:mk1@giappone27
+DTSTAMP:20261209T092119Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Giappone ’27: Mikasa Ryokan: orari della navetta
+DESCRIPTION:Di gruppo. Da Kintetsu-Nara la sera del 17/3 e verso la stazione la mattina del 18/3\; c'è anche il giro serale sul monte Wakakusa
+BEGIN:VALARM
+TRIGGER:-PT9H
+ACTION:DISPLAY
+DESCRIPTION:Promemoria
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:sky@giappone27
+DTSTAMP:20261209T092119Z
+DTSTART;VALUE=DATE:20270206
+DTEND;VALUE=DATE:20270207
+SUMMARY:Giappone ’27: Skytree\, fascia delle 17:00 dell'8/3
+DESCRIPTION:Di gruppo. Prenotazione online con data e ora\, aperta circa un mese prima
+BEGIN:VALARM
+TRIGGER:-PT9H
+ACTION:DISPLAY
+DESCRIPTION:Promemoria
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:bus@giappone27
+DTSTAMP:20261209T092119Z
+DTSTART;VALUE=DATE:20270212
+DTEND;VALUE=DATE:20270213
+SUMMARY:Giappone ’27: Bus Shinjuku ↔ Kawaguchiko (12/3)
+DESCRIPTION:Di gruppo. Prenotazione circa un mese prima\, 2.200 yen a tratta: andata alle 7:45\, ritorno verso le 17:10. Le corse sono di due compagnie con siti diversi\; verificate la penale di cancellazione\, che serve se si sposta il Fuji per maltempo
+BEGIN:VALARM
+TRIGGER:-PT9H
+ACTION:DISPLAY
+DESCRIPTION:Promemoria
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:shk@giappone27
+DTSTAMP:20261209T092119Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270214
+SUMMARY:Giappone ’27: Shinkansen Tokyo → Kyoto (13/3)
+DESCRIPTION:Di gruppo. Le prenotazioni aprono un mese prima alle 10 ora giapponese (le 2 di notte in Italia). Posti lato E per vedere il Fuji
+BEGIN:VALARM
+TRIGGER:-PT9H
+ACTION:DISPLAY
+DESCRIPTION:Promemoria
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pek@giappone27
+DTSTAMP:20261209T092119Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270214
+SUMMARY:Giappone ’27: Scalo a Pechino (andata e ritorno)
+DESCRIPTION:Personale. Al check-in chiedete il bagaglio registrato fino a Tokyo all'andata e fino a Milano al ritorno. Restando nella zona transiti di norma non serve il visto\; se volete uscire dall'aeroporto verificate le regole d'ingresso aggiornate. Power bank con capacità e marca ben leggibili sull'etichetta: i controlli in Cina sono severi
+BEGIN:VALARM
+TRIGGER:-PT9H
+ACTION:DISPLAY
+DESCRIPTION:Promemoria
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:shk2@giappone27
+DTSTAMP:20261209T092119Z
+DTSTART;VALUE=DATE:20270218
+DTEND;VALUE=DATE:20270219
+SUMMARY:Giappone ’27: Shinkansen Kyoto → Tokyo (18/3)
+DESCRIPTION:Di gruppo. Stessa regola: un mese prima alle 10 ora giapponese. Posti lato A per il Fuji
+BEGIN:VALARM
+TRIGGER:-PT9H
+ACTION:DISPLAY
+DESCRIPTION:Promemoria
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:trk@giappone27
+DTSTAMP:20261209T092119Z
+DTSTART;VALUE=DATE:20270220
+DTEND;VALUE=DATE:20270221
+SUMMARY:Giappone ’27: Localizzatori per le valigie
+DESCRIPTION:Personale. Uno per ogni valigia spedita: AirTag per iPhone\, Tile o compatibili con Trova il mio dispositivo per Android
+BEGIN:VALARM
+TRIGGER:-PT9H
+ACTION:DISPLAY
+DESCRIPTION:Promemoria
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:esim@giappone27
+DTSTAMP:20261209T092119Z
+DTSTART;VALUE=DATE:20270226
+DTEND;VALUE=DATE:20270227
+SUMMARY:Giappone ’27: eSIM
+DESCRIPTION:Personale. Acquistarla e installarla a casa\, si attiva all'arrivo
+BEGIN:VALARM
+TRIGGER:-PT9H
+ACTION:DISPLAY
+DESCRIPTION:Promemoria
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:vjw@giappone27
+DTSTAMP:20261209T092119Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:Giappone ’27: Visit Japan Web
+DESCRIPTION:Personale. Registrazione con passaporto e dati del volo: genera i QR per immigrazione e dogana da mostrare all'arrivo
+BEGIN:VALARM
+TRIGGER:-PT9H
+ACTION:DISPLAY
+DESCRIPTION:Promemoria
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:card@giappone27
+DTSTAMP:20261209T092119Z
+DTSTART;VALUE=DATE:20270303
+DTEND;VALUE=DATE:20270304
+SUMMARY:Giappone ’27: Carte di pagamento pronte per l'estero
+DESCRIPTION:Personale. Controllare i limiti e le commissioni sui prelievi\; meglio due circuiti diversi
+BEGIN:VALARM
+TRIGGER:-PT9H
+ACTION:DISPLAY
+DESCRIPTION:Promemoria
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:sui@giappone27
+DTSTAMP:20261209T092119Z
+DTSTART;VALUE=DATE:20270304
+DTEND;VALUE=DATE:20270305
+SUMMARY:Giappone ’27: iPhone: Suica nell'Apple Wallet
+DESCRIPTION:Personale. Si aggiunge prima di partire e si ricarica dal telefono
+BEGIN:VALARM
+TRIGGER:-PT9H
+ACTION:DISPLAY
+DESCRIPTION:Promemoria
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:sui2@giappone27
+DTSTAMP:20261209T092119Z
+DTSTART;VALUE=DATE:20270304
+DTEND;VALUE=DATE:20270305
+SUMMARY:Giappone ’27: Android: pianificare la Suica fisica
+DESCRIPTION:Personale. Gli Android comprati fuori dal Giappone non hanno il chip FeliCa (dal Pixel 11 qualcosa sta cambiando): comprate la carta Welcome Suica a Haneda all'arrivo\, oppure usate la carta contactless nelle metro di Tokyo e sulle linee private
+BEGIN:VALARM
+TRIGGER:-PT9H
+ACTION:DISPLAY
+DESCRIPTION:Promemoria
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gm@giappone27
+DTSTAMP:20261209T092119Z
+DTSTART;VALUE=DATE:20270304
+DTEND;VALUE=DATE:20270305
+SUMMARY:Giappone ’27: Google Maps con accesso fatto
+DESCRIPTION:Personale. Serve per i pulsanti delle indicazioni nella guida
+BEGIN:VALARM
+TRIGGER:-PT9H
+ACTION:DISPLAY
+DESCRIPTION:Promemoria
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fuji@giappone27
+DTSTAMP:20261209T092119Z
+DTSTART;VALUE=DATE:20270310
+DTEND;VALUE=DATE:20270311
+SUMMARY:Giappone ’27: Decidere il giorno del Fuji
+DESCRIPTION:Di gruppo. La sera\, dopo DisneySea: guardate il meteo di Kawaguchiko per il mattino del 12. Se è coperto\, scambiate con l'11 o con il 19 e spostate il bus
+BEGIN:VALARM
+TRIGGER:-PT9H
+ACTION:DISPLAY
+DESCRIPTION:Promemoria
+END:VALARM
+END:VEVENT
+END:VCALENDAR

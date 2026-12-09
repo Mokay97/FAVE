@@ -1,41 +1,224 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="it">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>FAVE</title>
-  <meta name="description" content="FAVE – il gioco di carte: album, regole e partite online.">
-  <meta name="theme-color" content="#5f6f12">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="icon-192.png" type="image/png">
-  <link rel="apple-touch-icon" href="icon-192.png">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="FAVE">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
-  <link rel="stylesheet" href="css/app.css">
-  <link rel="stylesheet" href="css/card.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F1E8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<title>Giappone 2027</title>
+<meta name="description" content="La nostra guida di viaggio: 6–21 marzo 2027 tra Tokyo, Kyoto, Osaka e Nara. Itinerario giorno per giorno, mappe, hotel, scadenze e timbri da collezionare.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Giappone ’27 · la nostra guida di viaggio">
+<meta property="og:description" content="6–21 marzo 2027 · Tokyo, Kyoto, Osaka e Nara: itinerario, mappe, hotel e timbri da collezionare.">
+<meta property="og:url" content="https://mokay97.github.io/Giappone2027/">
+<meta property="og:image" content="https://mokay97.github.io/Giappone2027/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Giappone ’27">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preload" href="fonts/ZenKakuGothicNew-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=202612091021">
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-in">
-      <a class="logo" href="#/album">FAVE</a>
-      <span class="ver" id="ver"></span>
-      <nav class="tabs" id="tabs" aria-label="Sezioni"></nav>
-      <span class="spacer"></span>
-      <button class="iconbtn" id="theme" aria-label="Cambia tema"></button>
-    </div>
+<div id="bgpat" aria-hidden="true"><i></i><i></i></div>
+<div id="scene" aria-hidden="true"><div></div><div></div></div>
+<div id="sidesnow" aria-hidden="true"></div>
+<div id="nobori" aria-hidden="true"><div class="nb l"><i class="pole"></i><i class="bar"></i><div class="cloth"></div><span class="mon"></span><b></b></div><div class="nb r"><i class="pole"></i><i class="bar"></i><div class="cloth"></div><span class="mon"></span><b>日本</b></div></div>
+<div id="scroller">
+<div class="wrap">
+  <div id="sky" aria-hidden="true"><div id="skytint"></div><div></div><div></div><div id="skyfx"></div></div>
+  <header>
+    <div class="brand"><b class="logo" role="button" tabindex="0" aria-label="日本">日本</b><span>Giappone ’27</span></div>
   </header>
+  <div class="flight" id="flight">
+    <div class="fl-ends" id="flEnds"><span><b>Milano</b> MXP</span><span><b>Tokyo</b> HND</span></div>
+    <div class="fl-track" aria-hidden="true">
+      <div class="tr-line" id="trLine"></div>
+      <span class="fl-dot a"></span><span class="fl-dot b"></span>
+      <span class="fl-stop" id="flStop" hidden><i></i><em>PEK</em></span>
+      <div class="fl-fill" id="flFill"></div>
+      <svg class="fl-plane" id="flPlane" viewBox="0 0 24 24"><path fill="currentColor" d="M21.5 11.2 14 9.6 9.6 2.5H7.4l2.2 7.3-4.9.6-1.9-2.6H1.3l1.2 4.2-1.2 4.2h1.5l1.9-2.6 4.9.6-2.2 7.3h2.2l4.4-7.1 7.5-1.6c.6-.1.6-1.1 0-1.2z"/></svg>
+    </div>
+    <p class="fl-label" id="flLabel"></p>
+  </div>
 
   <main>
-    <div id="view"></div>
+    <section id="v-giorni">
+      <h1 class="vt">Giorni <span lang="ja">日程</span><button class="btn small present" id="presentBtn">Presenta il viaggio ▶</button></h1>
+      <a class="advinv" id="advinv" href="#viaggio" hidden></a>
+      <div class="route" id="route"><div class="track" id="track"></div></div>
+      <div class="legend" id="legend"></div>
+      <article class="day" id="day"></article>
+      <p class="sr" id="dayLive" aria-live="polite"></p>
+    </section>
+
+    <section id="v-luoghi" hidden>
+      <h1 class="vt">Luoghi <span lang="ja">名所</span></h1>
+      <div class="tools">
+        <div class="chips" id="chips"></div>
+      </div>
+      <div class="mapcard" id="mapcard" hidden>
+        <div id="map"></div>
+        <div class="daypick" id="daypick"></div>
+        <div class="maplegend" id="maplegend"></div>
+        <div class="zinfo" id="zinfo"></div>
+      </div>
+      <div class="filters">
+        <div class="row2">
+          <div class="seg" id="seg">
+            <button data-ps="all" aria-pressed="true">Tutti</button>
+            <button data-ps="prog">Programmati</button>
+            <button data-ps="opt">Opzionali</button>
+          </div>
+        </div>
+        <div class="row2">
+          <input class="search" id="q" type="search" placeholder="Cerca un luogo" aria-label="Cerca un luogo">
+          <button class="btn small" id="selAll">Mostra tutti in mappa</button>
+        </div>
+      </div>
+      <p class="stat" id="pstat"></p>
+      <ul class="plist" id="plist"></ul>
+    </section>
+
+    <section id="v-preparativi" hidden>
+      <h1 class="vt">Preparativi <span lang="ja">準備</span></h1>
+      <div class="seg subseg" id="prepseg">
+        <button data-sub="scadenze" aria-pressed="true">Scadenze</button>
+        <button data-sub="valigia">Valigia</button>
+        <button data-sub="budget">Budget</button>
+      </div>
+      <div class="sub" id="sub-scadenze">
+        <p class="hintro" id="dlstat"></p>
+        <div class="orgbar" id="orgbar" hidden></div>
+        <div class="dlhead">
+          <div class="seg" id="dlfilt"><button data-f="all" aria-pressed="true">Tutte</button><button data-f="g">Di gruppo</button><button data-f="p">Personali</button></div>
+          <div class="leg"><span class="lg-g">Di gruppo</span><span class="lg-p">Personali</span></div>
+        </div>
+        <div class="calbox" id="calbox"></div>
+        <div id="calday"></div>
+        <h2 class="sec">Prossimi 30 giorni</h2>
+        <div id="soon"></div>
+        <h2 class="sec">Nel vostro calendario</h2>
+        <div class="calexp">
+          <a class="btn solid" id="icsAll" download="giappone27-scadenze.ics">Scarica tutte le scadenze (.ics)</a>
+          <a class="btn" href="webcal://mokay97.github.io/Giappone2027/scadenze.ics">Iscriviti (iPhone)</a>
+          <details class="howto"><summary>Iscriviti con Google Calendar (Android)</summary>
+            <p>Da computer, una volta sola: apri <b>calendar.google.com</b> → a sinistra, accanto ad “Altri calendari”, tocca <b>+</b> → <b>Da URL</b> → incolla l’indirizzo qui sotto → <b>Aggiungi calendario</b>. Dopo qualche minuto compare anche sul telefono, e si aggiorna da solo quando cambiano le scadenze.</p>
+            <button class="btn small" id="copyIcs">Copia l’indirizzo</button> <code>https://mokay97.github.io/Giappone2027/scadenze.ics</code>
+          </details>
+        </div>
+        <details class="alldl"><summary>Tutte le scadenze in elenco</summary><div id="dlist"></div></details>
+        <p class="foot">Date di apertura delle vendite verificate a novembre 2026: controllate sempre il sito ufficiale prima di comprare.</p>
+      </div>
+      <div class="sub" id="sub-valigia" hidden>
+        <p class="hintro" id="pkstat"></p>
+        <div id="pklist"></div>
+      </div>
+      <div class="sub" id="sub-budget" hidden>
+        <div class="orgbar" id="budorg" hidden></div>
+        <div class="big">
+          <div><small>Costo totale a testa</small><strong id="perHead"></strong></div>
+          <div><small>Ancora da pagare a testa</small><strong id="left"></strong><div class="bar"><i id="paidbar"></i></div></div>
+        </div>
+        <div class="tablewrap"><table>
+          <thead><tr><th>Voce</th><th class="num">Totale</th><th class="num">A testa</th><th class="num due">Da pagare<br>a testa</th></tr></thead>
+          <tbody id="btable"></tbody>
+        </table></div>
+        <p class="foot">Gli hotel si saldano sul posto. Trasporti e bagagli sono stime con margine del 10%. Pasti calcolati su circa 40 € al giorno a testa; Universal ed Express Pass con margine, perché a metà marzo la domanda è alta; imprevisti intorno ai 100 € a testa. Per pagare conviene una carta senza commissioni sul cambio. Acquisti e souvenir sono un extra personale, fuori dai totali: ognuno decide la sua cifra.</p>
+      </div>
+    </section>
+
+    <section id="v-viaggio" hidden>
+      <h1 class="vt">In viaggio <span lang="ja">旅</span></h1>
+      <div id="advent" hidden></div>
+      <h2 class="sec">Vicino a me</h2>
+      <div class="near" id="near"></div>
+      <h2 class="sec colL">Libretto dei timbri</h2>
+      <p class="hintro colL" id="ststat"></p>
+      <div class="stmap colL" id="stmap"></div>
+      <div class="stamps colL" id="stamps"></div>
+      <div class="conv">
+        <h2>Convertitore</h2>
+        <div class="convrow">
+          <div><label for="yen">Yen</label><input id="yen" inputmode="decimal" value="1000"></div>
+          <div class="eq">=</div>
+          <div><label for="eur">Euro</label><input id="eur" inputmode="decimal"></div>
+        </div>
+        <div class="quick" id="quick"></div>
+        <div class="rate"><label for="rate">Cambio: 1 € =</label><input id="rate" inputmode="decimal"><span>yen</span></div>
+      </div>
+      <h2 class="sec">Cartelli da mostrare</h2>
+      <p class="hintro">Tocca una frase: compare in grande, da girare verso chi vi serve.</p>
+      <div class="cards" id="cards"></div>
+      <h2 class="sec">Frasi utili</h2>
+      <div class="phr" id="phr"></div>
+    </section>
+
+    <section id="v-hotel" hidden>
+      <h1 class="vt">Hotel <span lang="ja">宿</span></h1>
+      <div class="tools"><div class="chips" id="hchips"></div></div>
+      <p class="hintro" id="hintro"></p>
+      <div id="hlist"></div>
+    </section>
+
+    <section id="v-info" hidden>
+      <h1 class="vt">Info <span lang="ja">情報</span></h1>
+      <h2 class="sec colL">Novità <span class="ver" id="verTag"></span></h2>
+      <div class="news colL" id="news"></div>
+      <h2 class="sec">Da sapere</h2>
+      <ol class="tips" id="tips">
+        <li>Suica: su iPhone si aggiunge all’Apple Wallet prima di partire. Gli Android comprati fuori dal Giappone non hanno il chip FeliCa e non possono usarla sul telefono (dal Pixel 11 qualcosa sta cambiando): comprate la carta Welcome Suica a Haneda appena atterrati, oppure usate la carta di credito contactless nelle metro di Tokyo e sulle linee private.</li>
+        <li>I taxi portano 4 persone: in sei servono due auto, oppure un “jumbo taxi” da 9 posti.</li>
+        <li>Valigie: si spediscono dalla reception il giorno prima (11/3 per Kyoto, 15/3 per Tokyo). Tenete nello zaino un cambio per la notte.</li>
+        <li>Molti locali piccoli accettano solo contanti: si preleva senza problemi ai bancomat di 7-Eleven.</li>
+        <li>Cestini quasi introvabili: girate con un sacchetto per i rifiuti.</li>
+        <li>Niente mance: in Giappone non si usano e possono mettere in imbarazzo.</li>
+        <li>Shinkansen da Tokyo verso Kyoto: posto E per vedere il Fuji dal finestrino.</li>
+        <li>Universal Studios: per Super Nintendo World serve un ingresso a orario o l’Express Pass, da comprare prima.</li>
+      </ol>
+      <h2 class="sec">I miei dati</h2>
+      <p class="hintro">Timbri, spunte e preferenze vivono solo su questo telefono. Salvatene una copia: se svuotate il browser o cambiate telefono, potete ripristinarli.</p>
+      <div class="bkp">
+        <button class="btn solid small" id="bkExport">Esporta</button>
+        <label class="btn small" for="bkFile">Importa</label><input type="file" id="bkFile" accept=".json,application/json" hidden>
+        <button class="btn small" id="bkQR">Passa a un altro telefono</button>
+      </div>
+      <div class="bkqr" id="bkqr" hidden></div>
+      <h2 class="sec">Emergenze</h2>
+      <div class="sos">
+        <a href="tel:110"><span>110</span>Polizia</a>
+        <a href="tel:119"><span>119</span>Ambulanza e vigili del fuoco</a>
+      </div>
+      <p class="foot">Guida versione <b id="verFoot"></b>. Spunte, timbri e cambio restano salvati su questo telefono. <button id="theme">Cambia tema</button></p>
+    </section>
   </main>
+</div>
+</div>
 
-  <dialog class="detail" id="detail" aria-label="Scheda della carta"></dialog>
+<nav class="tabs" aria-label="Sezioni">
+  <span class="navbrand"><b class="logo" role="button" tabindex="0" aria-label="日本">日本</b>&nbsp; Giappone ’27</span>
+  <div>
+    <a href="#giorni" data-v="giorni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="12" r="2.5"/><circle cx="12" cy="12" r="2.5"/><circle cx="19" cy="12" r="2.5"/><path d="M7.5 12h2M14.5 12h2"/></svg>Giorni</a>
+    <a href="#luoghi" data-v="luoghi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Luoghi</a>
+    <a href="#hotel" data-v="hotel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19V6M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11" r="2"/></svg>Hotel</a>
+    <a href="#preparativi" data-v="preparativi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14.5l2.5 2.5 5-5"/></svg><span class="navlbl">Preparativi<i class="newdot" id="dldot" hidden></i></span></a>
+    <a href="#viaggio" data-v="viaggio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v1.2M12 15.3v1.2M8.3 12h-1M16.7 12h-1"/><circle cx="12" cy="12" r="3"/></svg>In viaggio</a>
+    <a href="#info" data-v="info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span class="navlbl">Info<i class="newdot" id="newdot" hidden></i></span></a>
+  </div>
+</nav>
 
-  <noscript><p style="padding:24px">FAVE ha bisogno di JavaScript attivo.</p></noscript>
-  <script type="module" src="js/app.js"></script>
+<script src="app.js?v=202612091021"></script>
+<script>
+if ("serviceWorker" in navigator) {
+  addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+}
+</script>
 </body>
 </html>

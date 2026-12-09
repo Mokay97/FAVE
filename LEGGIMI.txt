@@ -1,0 +1,34 @@
+GIAPPONE 2027 – Guida di viaggio (web app)
+
+Contenuto della cartella:
+- index.html            la pagina
+- style.css             la grafica (con i font in fonts/)
+- app.js                il funzionamento
+- data.json             tutti i dati: giorni, luoghi, budget, scadenze, valigia, hotel, cartelli, frasi e novità
+- og.png                l'immagine dell'anteprima del link (WhatsApp, ecc.)
+- icon-maskable-512.png l'icona per le maschere rotonde di Android
+- scadenze.ics          il calendario delle scadenze (iscrizione da iPhone e Google Calendar)
+- stato.json            le spunte delle scadenze di gruppo: lo modifica l'organizzatore direttamente su GitHub.
+                        Va caricato SOLO la prima volta: nei pacchetti successivi non c'è, per non sovrascrivere le spunte.
+- manifest.webmanifest  nome, icona e colori dell'app
+- sw.js                 permette di usare la guida anche senza connessione
+- icon-*.png            icone per la schermata Home
+
+Pubblicazione su GitHub Pages:
+1. Crea un account su github.com (gratuito).
+2. In alto a destra: "+" > "New repository". Nome: giappone-2027. Lascia "Public". Crea.
+3. Nella pagina del repository: "uploading an existing file". Trascina TUTTI i file di questa cartella. In basso: "Commit changes".
+4. Vai su Settings > Pages. In "Branch" scegli "main" e cartella "/ (root)". Save.
+5. Dopo un paio di minuti la guida è online su:  https://TUONOME.github.io/giappone-2027/
+6. Manda il link agli amici.
+
+Installarla sul telefono:
+- iPhone (Safari): apri il link > pulsante Condividi > "Aggiungi alla schermata Home".
+- Android (Chrome): apri il link > menu ⋮ > "Installa app" (o "Aggiungi a schermata Home").
+Aprila almeno una volta con internet: da lì in poi funziona anche offline.
+
+Aggiornare la guida:
+Carica i file aggiornati sullo stesso repository (Add file > Upload files, sovrascrivi). Di solito cambiano data.json e app.js.
+Chi la apre con internet vede subito la versione nuova.
+
+Nota: le spunte "visto" e il cambio restano salvati sul telefono di ciascuno, non sono condivisi.
